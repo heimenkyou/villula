@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% from 'icons.html' import icon %}
+{% block page_name %}宿主操作{% endblock %}
+{% block content %}<section class="error-card"><span class="success-symbol">{{ icon('refresh') }}</span><span class="section-kicker">宿主操作</span><h1>正在重新启动</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('index') }}">返回运行概览{{ icon('arrow') }}</a></section>{% endblock %}

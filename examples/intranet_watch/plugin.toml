@@ -1,0 +1,3 @@
+id = "intranet_watch"
+factory = "plugin:create_plugin"
+requirements = "pyproject.toml"

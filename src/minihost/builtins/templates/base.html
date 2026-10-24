@@ -1,0 +1,36 @@
+{% from 'icons.html' import icon %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="MiniHost 管理控制台：查看插件状态、编辑配置、浏览日志与发布静态文档。">
+  <title>{% block title %}MiniHost · 服务控制台{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='control.css', v=asset_version) }}">
+  <script src="{{ url_for('static', filename='control.js', v=asset_version) }}" defer></script>
+</head>
+<body class="{{ 'console-page' if session.get('authenticated') else 'auth-page' }}">
+{% if session.get('authenticated') %}
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">{{ icon('brand') }}</span><span>MiniHost<small>轻量服务宿主</small></span></a>
+    <div class="nav-label">工作空间</div>
+    <nav class="side-nav" aria-label="主导航">
+      {% for endpoint, label, symbol in [('index','运行概览','grid'),('config','配置管理','settings'),('logs','运行日志','activity'),('files','静态发布','files')] %}
+      <a href="{{ url_for(endpoint) }}" class="nav-item {{ 'active' if request.endpoint == endpoint else '' }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ icon(symbol) }}<span>{{ label }}</span>{% if request.endpoint == endpoint %}<span class="nav-active-dot"></span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">{{ icon('server') }}<span>单进程 · 共享运行环境</span></div>
+      <form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="logout-button">{{ icon('logout') }}退出登录</button></form>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">工作空间<span>/</span><strong>{% block page_name %}服务控制台{% endblock %}</strong></div><div class="account"><span class="account-avatar">A</span><span>管理员</span><form class="mobile-logout" action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="icon-button" aria-label="退出登录">{{ icon('logout') }}</button></form></div></header>
+    <main class="content" id="main-content">{% block content %}{% endblock %}</main>
+    <footer class="workspace-footer"><span>MiniHost · 轻量服务宿主</span><span>独立插件 · 共享进程</span></footer>
+  </div>
+{% else %}
+  <main class="auth-root">{% block auth_content %}{% endblock %}</main>
+{% endif %}
+</body></html>

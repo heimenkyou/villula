@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minihost"
+version = "0.2.2"
+description = "面向轻量 Python 服务的单进程插件宿主"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "APScheduler>=3.11,<4",
+    "waitress>=3.0.2,<4",
+    "packaging>=24",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "Flask>=3.1,<4", "ruff>=0.11"]
+
+[project.scripts]
+minihost = "minihost.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"minihost.builtins" = ["templates/*.html", "assets/*.css", "assets/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% from 'icons.html' import icon %}
+{% block title %}配置管理 · MiniHost{% endblock %}{% block page_name %}配置管理{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="section-kicker">运行设置</span><h1>配置管理</h1><p>编辑已登记的 TOML 文件，校验通过后保存。</p></div><span class="soft-badge">{{ icon('shield') }}原子保存 · 版本备份</span></div>
+{% if message %}<div class="notice" role="status">{{ icon('activity') }}<span>{{ message }}</span></div>{% endif %}
+<div class="editor-layout"><aside class="panel config-list"><div class="panel-heading"><h2>配置文件</h2></div><nav aria-label="配置文件">{% for name, path in paths.items() %}<a class="config-item {{ 'selected' if name == key else '' }}" href="{{ url_for('config', key=name) }}">{{ icon('files') }}<span><strong>{{ path.name }}</strong><small>{{ '宿主配置' if name == 'host' else '插件设置' }}</small></span>{% if name == key %}<span class="tiny-dot"></span>{% endif %}</a>{% endfor %}</nav></aside>
+<section class="panel editor-panel"><div class="editor-toolbar"><div>{{ icon('files') }}<strong>{{ paths[key].name }}</strong></div><span class="file-type">TOML</span></div>
+<form method="post" action="{{ url_for('config', key=key) }}" data-submit-label="正在保存…"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="revision" value="{{ revision }}"><label class="sr-only" for="config-content">配置内容</label><textarea id="config-content" class="code-editor" name="content" rows="25" spellcheck="false" required>{{ content }}</textarea><div class="editor-footer"><span>{{ icon('clock') }}更改在宿主重启后生效</span><button class="button button-primary"><span data-button-label>校验并保存</span>{{ icon('check') }}</button></div></form></section></div>
+<div class="info-note">{{ icon('shield') }}<p>保存时保留上一版 <code>.bak</code> 文件，并检查编辑版本。宿主配置验证域名、清单和路径；插件设置检查 TOML 语法，业务参数在加载时验证。凭据请存放在独立私有文件或环境变量中。</p></div>
+{% endblock %}

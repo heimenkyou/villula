@@ -1,0 +1,41 @@
+# 所有相对路径以 root 为基准，root 相对于本配置文件。
+root = ".."
+data_dir = "data"
+log_dir = "logs"
+
+[server]
+listen = "127.0.0.1"
+port = 8000
+http_threads = 4
+job_threads = 2
+max_request_body_mb = 32
+# 仅信任本机 OpenResty 提供的 HTTPS 协议信息。
+trusted_proxy = "127.0.0.1"
+
+[[plugins]]
+path = "examples/hello"
+domains = ["hello.localhost"]
+
+[[plugins]]
+path = "examples/intranet_watch"
+domains = ["watch.localhost"]
+settings = "config/watch.example.toml"
+# 配置真实探测目标后再启用，默认不发起外部探测。
+enabled = false
+
+[[plugins]]
+path = "examples/worker"
+enabled = false
+
+[[plugins]]
+path = "builtin_plugins/control"
+domains = ["admin.localhost"]
+settings = "config/control.example.toml"
+enabled = false
+
+[[plugins]]
+path = "builtin_plugins/static_files"
+domains = ["hello.localhost"]
+prefix = "/s"
+settings = "config/files.example.toml"
+enabled = false

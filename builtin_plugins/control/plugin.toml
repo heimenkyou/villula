@@ -1,0 +1,3 @@
+id = "control"
+factory = "installed:minihost.builtins.control:create_plugin"
+requirements = "pyproject.toml"

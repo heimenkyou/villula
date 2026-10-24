@@ -1,0 +1,2 @@
+id = "worker"
+factory = "plugin:create_plugin"

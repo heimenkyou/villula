@@ -1,0 +1,3 @@
+id = "static_files"
+factory = "installed:minihost.builtins.files:create_plugin"
+requirements = "pyproject.toml"

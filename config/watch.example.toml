@@ -1,0 +1,28 @@
+interval_seconds = 30
+timeout_seconds = 5
+failure_threshold = 3
+stale_after_seconds = 120
+
+[[targets]]
+name = "线路一"
+kind = "http"
+url = "https://example.invalid/health"
+expected_status = 200
+# 建议目标提供明确的响应内容，避免把代理错误页当作正常。
+expected_text = "ok"
+
+[[targets]]
+name = "线路二"
+kind = "tcp"
+host = "example.invalid"
+port = 443
+
+[mail]
+enabled = false
+host = "smtp.example.invalid"
+port = 465
+security = "ssl"
+username = "monitor@example.invalid"
+password_env = "MINIHOST_SMTP_PASSWORD"
+sender = "monitor@example.invalid"
+recipients = ["you@example.invalid"]

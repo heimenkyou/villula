@@ -1,0 +1,6 @@
+base_url = "http://hello.localhost:8000/s"
+max_upload_mb = 20
+max_expanded_mb = 50
+max_total_mb = 256
+max_files = 1000
+max_shares = 200

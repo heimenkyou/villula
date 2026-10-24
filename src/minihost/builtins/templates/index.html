@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% from 'icons.html' import icon %}
+{% block title %}运行概览 · MiniHost{% endblock %}{% block page_name %}运行概览{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="section-kicker">服务工作空间</span><h1>运行概览</h1><p>查看插件的运行状态，掌握后台任务的执行情况。</p></div><a class="button button-secondary" href="{{ url_for('index') }}">{{ icon('refresh') }}刷新状态</a></div>
+{% set running = status.plugins|selectattr('state','equalto','running')|list|length %}
+{% set failed = status.plugins|selectattr('state','equalto','failed')|list|length %}
+{% set disabled = status.plugins|selectattr('state','equalto','disabled')|list|length %}
+<div class="metrics-grid">
+  <section class="metric-card"><span class="metric-icon green">{{ icon('server') }}</span><div><span class="metric-label">运行中插件</span><strong>{{ running }}<small>/ {{ status.plugins|length }}</small></strong></div></section>
+  <section class="metric-card"><span class="metric-icon {{ 'red' if failed else 'neutral' }}">{{ icon('alert') }}</span><div><span class="metric-label">启动异常</span><strong>{{ failed }}<small>个插件</small></strong></div></section>
+  <section class="metric-card"><span class="metric-icon blue">{{ icon('clock') }}</span><div><span class="metric-label">后台任务</span><strong>{{ status.jobs|length }}<small>个任务</small></strong></div></section>
+  <section class="metric-card"><span class="metric-icon neutral">{{ icon('grid') }}</span><div><span class="metric-label">未启用插件</span><strong>{{ disabled }}<small>个插件</small></strong></div></section>
+</div>
+<section class="panel"><div class="panel-heading"><div><h2>插件列表<span class="count-badge">{{ status.plugins|length }}</span></h2><p>启动状态与已登记的访问入口</p></div><span class="muted-text">{{ icon('server') }}共享宿主</span></div>
+<div class="table-scroll"><table><thead><tr><th>插件</th><th>状态</th><th>访问入口</th><th>诊断</th></tr></thead><tbody>
+{% set labels = {'running':'运行中','failed':'启动失败','disabled':'未启用','starting':'启动中','stopped':'已停止'} %}
+{% for plugin in status.plugins %}<tr><td><div class="plugin-name"><span class="plugin-icon">{{ icon('grid' if plugin.domains else 'clock') }}</span><div><strong>{{ plugin.id }}</strong><small>{{ 'HTTP 应用' if plugin.domains else '后台插件' }}</small></div></div></td>
+<td><span class="state {{ plugin.state }}"><span></span>{{ labels.get(plugin.state, plugin.state) }}</span></td>
+<td>{% for domain in plugin.domains %}<code class="endpoint">{{ domain }}{{ plugin.prefix or '/' }}</code>{% else %}<span class="muted-text">独立后台任务</span>{% endfor %}</td>
+<td>{% if plugin.error %}<span class="error-detail">{{ plugin.error }}</span>{% elif plugin.state == 'running' %}<a class="text-link" href="{{ url_for('logs', plugin=plugin.id) }}">查看日志{{ icon('arrow') }}</a>{% else %}<span class="muted-text">—</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div><div class="panel-footnote">运行中表示插件已完成启动；独立业务线程的健康状态由插件自行报告。</div></section>
+<section class="panel"><div class="panel-heading"><div><h2>后台任务</h2><p>调度计划与最近一次执行结果</p></div><span class="muted-text">{{ icon('clock') }}统一调度</span></div>
+{% if status.jobs %}<div class="table-scroll"><table><thead><tr><th>任务标识</th><th>最近结果</th><th>下次运行</th><th>错误</th></tr></thead><tbody>
+{% for job in status.jobs %}<tr><td><code>{{ job.id }}</code></td><td><span class="state {{ job.state }}"><span></span>{{ {'ok':'执行成功','error':'执行失败','missed':'错过执行','waiting':'等待执行'}.get(job.state, job.state) }}</span></td><td class="date-cell">{{ job.next_run|date if job.next_run else '—' }}</td><td>{{ job.error or '—' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state">{{ icon('clock') }}<strong>暂无后台任务</strong><p>插件注册的定时任务会显示在这里。</p></div>{% endif %}</section>
+<section class="host-actions"><div><h2>{{ icon('refresh') }}宿主操作</h2><p>启动于 {{ status.started_at|date }}。配置与代码更新在整体重启后生效。</p></div>
+{% if status.can_restart %}<form action="{{ url_for('restart') }}" method="post" class="restart-form" data-submit-label="正在重启…"><input type="hidden" name="csrf" value="{{ csrf() }}"><label class="checkbox-label"><input type="checkbox" name="confirm" value="restart" required>确认短暂停止全部插件</label><button class="button button-danger">{{ icon('refresh') }}<span data-button-label>重启宿主</span></button></form>{% else %}<span class="muted-text">当前启动方式未启用服务管理器重启</span>{% endif %}</section>
+{% endblock %}

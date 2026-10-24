@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from 'icons.html' import icon %}
+{% block title %}请求验证 · MiniHost{% endblock %}
+{% block page_name %}请求验证{% endblock %}
+{% macro error_card() %}<section class="error-card"><span class="error-symbol">{{ icon('shield') }}</span><span class="section-kicker">请求验证</span><h1>请重新打开页面</h1><p>{{ message }}</p><a class="button button-primary" href="{{ url_for('index') if session.get('authenticated') else url_for('login') }}">返回管理入口{{ icon('arrow') }}</a><small>若问题持续，可在运行日志中查看安全校验的拒绝原因。</small></section>{% endmacro %}
+{% block auth_content %}{{ error_card() }}{% endblock %}
+{% block content %}{{ error_card() }}{% endblock %}

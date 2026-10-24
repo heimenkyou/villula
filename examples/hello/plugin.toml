@@ -1,0 +1,3 @@
+id = "hello"
+app = "app:app"
+requirements = "pyproject.toml"
