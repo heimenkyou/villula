@@ -1,5 +1,5 @@
 [project]
-name = "minihost-builtin-static-files"
+name = "villula-builtin-static-files"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["Flask>=3.1,<4"]

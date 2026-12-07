@@ -44,7 +44,7 @@ class AccessLog:
 
     def __init__(self, app, plugin_id):
         self.app = app
-        self.logger = logging.getLogger(f"minihost.plugins.{plugin_id}.http")
+        self.logger = logging.getLogger(f"villula.plugins.{plugin_id}.http")
 
     def __call__(self, environ, start_response):
         """流式传递响应，在关闭迭代器时记录请求结果。"""

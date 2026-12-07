@@ -42,7 +42,7 @@ class Host:
         )
         self.plugins: list[LoadedPlugin] = []
         self.app = DomainRouter({})
-        self._namespace = f"_minihost_{uuid4().hex}"
+        self._namespace = f"_villula_{uuid4().hex}"
         self._used = False
         self._closed = False
         self._restart_callback = restart_callback
@@ -57,7 +57,7 @@ class Host:
     def _job_event(self, event):
         if event.code == EVENT_JOB_ERROR:
             plugin_id = event.job_id.split(":", 1)[0]
-            logging.getLogger(f"minihost.plugins.{plugin_id}.jobs").error(
+            logging.getLogger(f"villula.plugins.{plugin_id}.jobs").error(
                 "任务失败 job=%s exception=%s", event.job_id, type(event.exception).__name__
             )
         with self._job_lock:

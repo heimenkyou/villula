@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "minihost"
+name = "villula"
 version = "0.2.2"
 description = "面向轻量 Python 服务的单进程插件宿主"
 readme = "README.md"
@@ -19,13 +19,13 @@ dependencies = [
 dev = ["pytest>=8,<10", "Flask>=3.1,<4", "ruff>=0.11"]
 
 [project.scripts]
-minihost = "minihost.cli:main"
+villula = "villula.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"minihost.builtins" = ["templates/*.html", "assets/*.css", "assets/*.js"]
+"villula.builtins" = ["templates/*.html", "assets/*.css", "assets/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

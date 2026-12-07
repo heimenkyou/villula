@@ -72,7 +72,7 @@ class Monitor:
         if target["kind"] == "tcp":
             with socket.create_connection((target["host"], target["port"]), self.timeout):
                 return
-        request = Request(target["url"], headers={"User-Agent": "MiniHost-Monitor/0.1"})
+        request = Request(target["url"], headers={"User-Agent": "Villula-Monitor/0.1"})
         with urlopen(request, timeout=self.timeout) as response:
             if response.status != target.get("expected_status", 200):
                 raise ValueError(f"HTTP 状态不符：{response.status}")
@@ -136,7 +136,7 @@ class Monitor:
         mail = self.mail
         message = EmailMessage()
         label = "断连" if status == "down" else "恢复"
-        message["Subject"] = f"[MiniHost] {name} {label}"
+        message["Subject"] = f"[Villula] {name} {label}"
         message["From"] = mail["sender"]
         message["To"] = ", ".join(mail["recipients"])
         message.set_content(f"线路：{name}\n状态：{label}\n请查看监控页面了解当前状态。")

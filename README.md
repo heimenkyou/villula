@@ -1,17 +1,17 @@
-# MiniHost
+# Villula
 
-![访问量](https://count.getloli.com/get/@heimenkyou-minihost?theme=moebooru)
+![访问量](https://count.getloli.com/get/@heimenkyou-villula?theme=moebooru)
 
 **把多个 Python 小服务塞进同一个进程里跑，省内存、好管理。**
 
 低配服务器（比如 1C1G）上常跑着好几个小项目——状态页、Webhook、定时脚本、临时文件分享。如果每个服务单开一个 Python 进程和端口，光是空载内存就吃不消；全写进同一个大项目里，代码、依赖和 Git 记录又会混成一团。
 
-MiniHost 做的事情很简单：
+Villula 做的事情很简单：
 
 - **共用进程，省内存**：所有服务共享 1 个 Web 服务器（Waitress）和 1 个定时调度器（APScheduler）。0.1.0 原型本地实测：3 个轻量 Flask 服务合并后，私有提交内存从约 79.80 MiB 降至约 30.46 MiB（不含数据库驱动与业务数据）。
 - **已有后端零改动迁入**：现有的 Flask / WSGI 后端（只要启动入口放在 `if __name__ == "__main__":` 下）不用改业务代码，补一个 3 行的 `plugin.toml` 就能装进来共享内存，同时保留各自目录、配置和 Git 仓库。
 - **单端口分流，内网免公网域名**：所有服务共用 1 个端口，不抢端口。配置里的 `domains` 只是分流用的标识（比如 `api.local`），不需要公网域名；纯内网甚至可以直接全挂在 `127.0.0.1` 或 `localhost` 下，用 `prefix`（如 `/app1`、`/app2`）按路径区分。
-- **统一锁依赖**：部署前执行 `minihost lock`，把宿主与所有启用服务的依赖合并成一份带哈希的锁文件。
+- **统一锁依赖**：部署前执行 `villula lock`，把宿主与所有启用服务的依赖合并成一份带哈希的锁文件。
 
 ```text
                     ┌─────────────────────────┐
@@ -20,7 +20,7 @@ MiniHost 做的事情很简单：
                                  │ proxy_pass (Host: *.example.com)
                                  ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                      MiniHost (:8000)                           │
+│                      Villula (:8000)                           │
 │  ┌───────────────────────────────────────────────────────────┐  │
 │  │                Waitress WSGI Server (多线程)               │  │
 │  └─────────────────────────────┬─────────────────────────────┘  │
@@ -62,8 +62,8 @@ uv run pytest -q
 2. 检查配置并启动默认宿主（默认启用 `examples/hello` 与 `plugins/` 下配置的启用项）：
 
 ```powershell
-uv run minihost check
-uv run minihost run
+uv run villula check
+uv run villula run
 ```
 
 3. 发送带 `Host` 请求头的验证请求（未登记域名或裸 IP 访问返回 `404`）：
@@ -134,22 +134,22 @@ domains = ["api.example.com"]
 
 ## 内置插件与生产部署
 
-MiniHost 自带两个内置插件（默认关闭，按需在配置中启用）：
+Villula 自带两个内置插件（默认关闭，按需在配置中启用）：
 
 - **`control`（管理控制台）**：查看插件与任务状态、读取日志尾部、在线编辑已登记的 TOML 配置，并在 systemd 托管下触发整体重启。详情见 [管理控制台](docs/管理控制台.md)。
 - **`static_files`（静态文件分发）**：在已有域名的路径前缀下托管单文件或 ZIP 静态站点，支持访问限额与自动过期清理。详情见 [静态文件分发](docs/静态文件分发.md)。
 
-生产环境通常由 OpenResty/Nginx 终止 HTTPS 并转发请求至 `127.0.0.1:8000`，由 systemd 托管进程（配置模板见 [`deploy/openresty.conf`](deploy/openresty.conf) 与 [`deploy/minihost.service`](deploy/minihost.service)）。完整步骤见 [生产部署指南](docs/生产部署指南.md)。
+生产环境通常由 OpenResty/Nginx 终止 HTTPS 并转发请求至 `127.0.0.1:8000`，由 systemd 托管进程（配置模板见 [`deploy/openresty.conf`](deploy/openresty.conf) 与 [`deploy/villula.service`](deploy/villula.service)）。完整步骤见 [生产部署指南](docs/生产部署指南.md)。
 
 ---
 
 ## 常用命令
 
 ```powershell
-minihost [--config PATH] run                  # 启动宿主（默认读取 config/host.toml）
-minihost [--config PATH] check                # 校验配置与插件清单（不导入业务代码）
-minihost [--config PATH] lock [--output PATH] # 合并依赖并生成带哈希锁文件
-minihost admin-init [--output PATH]           # 生成管理控制台凭据文件
+villula [--config PATH] run                  # 启动宿主（默认读取 config/host.toml）
+villula [--config PATH] check                # 校验配置与插件清单（不导入业务代码）
+villula [--config PATH] lock [--output PATH] # 合并依赖并生成带哈希锁文件
+villula admin-init [--output PATH]           # 生成管理控制台凭据文件
 ```
 
 ---

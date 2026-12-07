@@ -1,0 +1,23 @@
+[Unit]
+Description=Villula plugin service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=villula
+Group=villula
+WorkingDirectory=/opt/services/villula
+ExecStart=/opt/services/villula/.runtime/venv/bin/python -m villula --config /opt/services/villula/config/local.toml run
+EnvironmentFile=-/etc/villula.env
+Environment=PYTHONUNBUFFERED=1
+Environment=VILLULA_MANAGED=1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pytest
 
-from minihost.builtins.files import FileStore, safe_relative
+from villula.builtins.files import FileStore, safe_relative
 
 
 @pytest.mark.parametrize("path", [

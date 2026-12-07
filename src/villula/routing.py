@@ -5,7 +5,7 @@ import re
 
 from .config import normalize_domain
 
-logger = logging.getLogger("minihost.http")
+logger = logging.getLogger("villula.http")
 
 
 class PathRouter:

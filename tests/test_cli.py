@@ -7,8 +7,8 @@ from threading import Event, Thread
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
-from minihost.cli import lock_dependencies, main, serve
-from minihost.config import load_config
+from villula.cli import lock_dependencies, main, serve
+from villula.config import load_config
 
 
 def test_check_does_not_import_plugin(project, tmp_path):
@@ -24,8 +24,8 @@ def test_lock_includes_host_and_all_plugins(project, tmp_path, monkeypatch):
     ])
     output = tmp_path / "requirements.lock"
     calls = []
-    monkeypatch.setattr("minihost.cli.shutil.which", lambda _: "uv")
-    monkeypatch.setattr("minihost.cli.subprocess.run", lambda *args, **kw: calls.append(args[0]))
+    monkeypatch.setattr("villula.cli.shutil.which", lambda _: "uv")
+    monkeypatch.setattr("villula.cli.subprocess.run", lambda *args, **kw: calls.append(args[0]))
     lock_dependencies(config, output)
     text = (tmp_path / "host-requirements.in").read_text(encoding="utf-8")
     assert "APScheduler" in text
@@ -83,5 +83,5 @@ def test_real_http_and_clean_shutdown(repository, tmp_path):
 
 def test_managed_restart_exit_code(project, tmp_path, monkeypatch):
     project([])
-    monkeypatch.setattr("minihost.cli.serve", lambda *_: True)
+    monkeypatch.setattr("villula.cli.serve", lambda *_: True)
     assert main(["--config", str(tmp_path / "host.toml"), "run"]) == 75

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from minihost.config import load_config
+from villula.config import load_config
 
 
 @pytest.fixture

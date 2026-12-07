@@ -12,10 +12,10 @@ from flask import request, session
 from werkzeug.test import Client
 from werkzeug.wrappers import Response
 
-from minihost.builtins.control import initialize_credentials
-from minihost.config import load_config
-from minihost.host import Host
-from minihost.logs import attach_file_log, read_tail
+from villula.builtins.control import initialize_credentials
+from villula.config import load_config
+from villula.host import Host
+from villula.logs import attach_file_log, read_tail
 
 ADMIN = "https://admin.example.test"
 PUBLIC = "https://public.example.test"
@@ -266,7 +266,7 @@ def test_log_tail_and_sensitive_request_data(managed, tmp_path):
     handler = attach_file_log(directory)
     try:
         client.post("/api/echo?password=query-secret", base_url=PUBLIC, json={"password": "body-secret"})
-        logging.getLogger("minihost.plugins.control").info("test management event")
+        logging.getLogger("villula.plugins.control").info("test management event")
         text = read_tail(directory)
         assert "/api/echo" in text
         assert "query-secret" not in text and "body-secret" not in text

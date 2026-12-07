@@ -23,6 +23,6 @@ host = "smtp.example.invalid"
 port = 465
 security = "ssl"
 username = "monitor@example.invalid"
-password_env = "MINIHOST_SMTP_PASSWORD"
+password_env = "VILLULA_SMTP_PASSWORD"
 sender = "monitor@example.invalid"
 recipients = ["you@example.invalid"]

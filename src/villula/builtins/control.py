@@ -71,7 +71,7 @@ class Plugin:
         assets = Path(__file__).parent / "assets"
         self.asset_version = str(max(path.stat().st_mtime_ns for path in assets.iterdir() if path.is_file()))
         self.app.config.update(
-            SECRET_KEY=self.credentials["secret_key"], SESSION_COOKIE_NAME="__Host-minihost",
+            SECRET_KEY=self.credentials["secret_key"], SESSION_COOKIE_NAME="__Host-villula",
             SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
             PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
             MAX_CONTENT_LENGTH=self.host.config.max_request_body_bytes,

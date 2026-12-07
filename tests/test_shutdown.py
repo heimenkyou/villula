@@ -4,7 +4,7 @@ import socket
 from dataclasses import replace
 from threading import Event, Thread
 
-from minihost.cli import serve
+from villula.cli import serve
 
 
 def test_shutdown_finishes_active_response(project, monkeypatch):
@@ -27,8 +27,8 @@ def test_shutdown_finishes_active_response(project, monkeypatch):
         start_response("200 OK", [("Content-Length", str(len(body)))])
         return [body]
 
-    monkeypatch.setattr("minihost.host.load_entry", lambda *_: application)
-    from minihost import cli
+    monkeypatch.setattr("villula.host.load_entry", lambda *_: application)
+    from villula import cli
     original = cli.create_server
 
     def create(*args, **kwargs):

@@ -9,9 +9,9 @@ import pytest
 from werkzeug.test import Client
 from werkzeug.wrappers import Response
 
-from minihost.config import load_config
-from minihost.host import Host
-from minihost.loader import create_namespace, load_entry, unload_namespace
+from villula.config import load_config
+from villula.host import Host
+from villula.loader import create_namespace, load_entry, unload_namespace
 
 
 @pytest.fixture
@@ -198,4 +198,4 @@ def test_smtp_uses_tls_and_password_environment(monitor, monkeypatch):
     monitor.send_mail("线路", "down")
     assert "tls" in calls
     assert ("test", "test-password") in calls
-    assert calls[-1] == "[MiniHost] 线路 断连"
+    assert calls[-1] == "[Villula] 线路 断连"

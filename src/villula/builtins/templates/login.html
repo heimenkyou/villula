@@ -1,18 +1,18 @@
 {% extends 'base.html' %}{% from 'icons.html' import icon %}
-{% block title %}登录 · MiniHost{% endblock %}
+{% block title %}登录 · Villula{% endblock %}
 {% block auth_content %}
 <div class="login-shell">
-  <section class="login-story" aria-label="MiniHost 简介">
-    <div class="brand"><span class="brand-mark">{{ icon('brand') }}</span><span>MiniHost<small>轻量服务宿主</small></span></div>
+  <section class="login-story" aria-label="Villula 简介">
+    <div class="brand"><span class="brand-mark">{{ icon('brand') }}</span><span>Villula<small>轻量服务宿主</small></span></div>
     <div class="story-heading"><span class="eyebrow">你的服务工作空间</span><h1>一个入口，<br>管理你的服务。</h1><p>从后台任务到静态文档，<br>让独立的小服务在同一个地方有序运行。</p></div>
     <div class="service-map" aria-hidden="true">
-      <div class="map-host"><span class="map-icon">{{ icon('server') }}</span><div><strong>MiniHost</strong><small>共享运行环境</small></div><span class="map-badge">宿主</span></div>
+      <div class="map-host"><span class="map-icon">{{ icon('server') }}</span><div><strong>Villula</strong><small>共享运行环境</small></div><span class="map-badge">宿主</span></div>
       <div class="map-branches"><div class="map-node">{{ icon('grid') }}<span>业务服务</span></div><div class="map-node">{{ icon('clock') }}<span>定时任务</span></div><div class="map-node">{{ icon('files') }}<span>静态文档</span></div></div>
     </div>
     <div class="story-footer"><span class="tiny-dot"></span>独立插件目录<span class="story-divider"></span>单进程架构</div>
   </section>
   <section class="login-panel">
-    <div class="mobile-brand">{{ icon('brand') }}<strong>MiniHost</strong></div>
+    <div class="mobile-brand">{{ icon('brand') }}<strong>Villula</strong></div>
     <div class="login-form-wrap"><span class="section-kicker">管理入口</span><h2>登录控制台</h2><p class="login-subtitle">欢迎回来，请使用管理员账号登录。</p>
       {% if error %}<div class="notice notice-error" role="alert">{{ icon('alert') }}<span>{{ error }}</span></div>{% endif %}
       <form method="post" action="{{ url_for('login') }}" data-submit-label="正在验证…">
@@ -28,5 +28,5 @@
     <p class="login-help">初始凭据由服务器私有文件管理。</p>
   </section>
 </div>
-<p class="auth-footer">MiniHost<span>轻量运行，专注服务。</span></p>
+<p class="auth-footer">Villula<span>轻量运行，专注服务。</span></p>
 {% endblock %}

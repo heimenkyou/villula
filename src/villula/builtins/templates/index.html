@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% from 'icons.html' import icon %}
-{% block title %}运行概览 · MiniHost{% endblock %}{% block page_name %}运行概览{% endblock %}
+{% block title %}运行概览 · Villula{% endblock %}{% block page_name %}运行概览{% endblock %}
 {% block content %}
 <div class="page-heading"><div><span class="section-kicker">服务工作空间</span><h1>运行概览</h1><p>查看插件的运行状态，掌握后台任务的执行情况。</p></div><a class="button button-secondary" href="{{ url_for('index') }}">{{ icon('refresh') }}刷新状态</a></div>
 {% set running = status.plugins|selectattr('state','equalto','running')|list|length %}

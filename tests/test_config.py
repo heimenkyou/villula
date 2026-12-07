@@ -1,6 +1,6 @@
 import pytest
 
-from minihost.config import load_config, normalize_domain
+from villula.config import load_config, normalize_domain
 
 
 @pytest.mark.parametrize("value", ["https://a.test", "a.test:80", "-a.test", "a..test", "*"])

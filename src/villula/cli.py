@@ -24,8 +24,8 @@ def lock_dependencies(config: Config, output: Path) -> None:
     uv = shutil.which("uv")
     if uv is None:
         raise RuntimeError("未找到 uv，请安装 uv 并加入 PATH")
-    lines = ["# 宿主运行依赖，由 minihost lock 生成。"]
-    for value in requires("minihost") or []:
+    lines = ["# 宿主运行依赖，由 villula lock 生成。"]
+    for value in requires("villula") or []:
         requirement = Requirement(value)
         if requirement.marker is None or requirement.marker.evaluate({"extra": ""}):
             lines.append(value)
@@ -44,7 +44,7 @@ def lock_dependencies(config: Config, output: Path) -> None:
 
 def serve(config: Config, shutdown: Event) -> bool:
     """使用单个 HTTP 入口运行宿主，退出时先停止请求再释放插件。"""
-    host = Host(config, restart_callback=shutdown.set if os.environ.get("MINIHOST_MANAGED") == "1" else None)
+    host = Host(config, restart_callback=shutdown.set if os.environ.get("VILLULA_MANAGED") == "1" else None)
     file_handler = attach_file_log(config.log_dir or config.root / "logs")
     sockets = {}
     server = None

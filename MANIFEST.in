@@ -3,6 +3,6 @@ include config/host.toml config/watch.example.toml config/control.example.toml c
 include plugins/.gitkeep
 recursive-include examples *.py *.toml
 recursive-include builtin_plugins *.toml
-recursive-include src/minihost/builtins *.html *.css *.js
+recursive-include src/villula/builtins *.html *.css *.js
 recursive-include deploy *.conf *.service
 recursive-include tests *.py

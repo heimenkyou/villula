@@ -13,7 +13,7 @@ class PluginContext:
         self.id = plugin_id
         self.data_dir = data_dir
         self.settings = settings
-        self.logger = logging.getLogger(f"minihost.plugins.{plugin_id}")
+        self.logger = logging.getLogger(f"villula.plugins.{plugin_id}")
         self.stop_event = Event()
         self._scheduler = scheduler
         self.host = host

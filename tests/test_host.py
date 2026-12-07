@@ -5,7 +5,7 @@ import pytest
 from werkzeug.test import Client
 from werkzeug.wrappers import Response
 
-from minihost.host import Host
+from villula.host import Host
 
 
 def simple_plugin(plugin_id, domain, text):
@@ -125,7 +125,7 @@ def test_immediate_job_runs(project):
     done = Event()
     try:
         host.start()
-        from minihost.api import PluginContext
+        from villula.api import PluginContext
         context = PluginContext("test", host.config.data_dir, {}, host.scheduler)
         context.add_job("once", done.set, seconds=60, immediate=True)
         assert done.wait(3)

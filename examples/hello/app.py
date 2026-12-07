@@ -8,7 +8,7 @@ app = Flask(__name__)
 @app.get("/")
 def index():
     """提供用于验证域名分发的简单页面。"""
-    return "<html lang='zh-CN'><meta charset='utf-8'><h1>MiniHost 示例服务</h1></html>"
+    return "<html lang='zh-CN'><meta charset='utf-8'><h1>Villula 示例服务</h1></html>"
 
 
 @app.route("/api/echo", methods=["GET", "POST"])
