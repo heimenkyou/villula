@@ -1,5 +1,7 @@
 # MiniHost
 
+![访问量](https://count.getloli.com/get/@heimenkyou-minihost?theme=moebooru)
+
 **把多个 Python 小服务塞进同一个进程里跑，省内存、好管理。**
 
 低配服务器（比如 1C1G）上常跑着好几个小项目——状态页、Webhook、定时脚本、临时文件分享。如果每个服务单开一个 Python 进程和端口，光是空载内存就吃不消；全写进同一个大项目里，代码、依赖和 Git 记录又会混成一团。
