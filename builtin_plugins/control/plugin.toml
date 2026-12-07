@@ -1,3 +1,5 @@
 id = "control"
 factory = "installed:minihost.builtins.control:create_plugin"
 requirements = "pyproject.toml"
+exclusive_domain = true
+critical = true

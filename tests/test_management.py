@@ -196,10 +196,10 @@ def test_config_validation_backup_and_conflict(managed):
     assert client.get("/config?key=../../credentials.json", base_url=ADMIN).status_code == 404
 
 
-def test_management_origin_must_be_exclusive(managed):
+def test_management_origin_requires_prefix(managed):
     host, _, _, _ = managed
     content = host.config.source_path.read_text(encoding="utf-8")
-    with pytest.raises(ValueError, match="独占|重复"):
+    with pytest.raises(ValueError, match="prefix"):
         load_config(host.config.source_path, content=content.replace(
             "admin.example.test", "public.example.test"
         ))

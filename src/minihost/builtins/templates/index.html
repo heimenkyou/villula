@@ -16,7 +16,7 @@
 {% set labels = {'running':'运行中','failed':'启动失败','disabled':'未启用','starting':'启动中','stopped':'已停止'} %}
 {% for plugin in status.plugins %}<tr><td><div class="plugin-name"><span class="plugin-icon">{{ icon('grid' if plugin.domains else 'clock') }}</span><div><strong>{{ plugin.id }}</strong><small>{{ 'HTTP 应用' if plugin.domains else '后台插件' }}</small></div></div></td>
 <td><span class="state {{ plugin.state }}"><span></span>{{ labels.get(plugin.state, plugin.state) }}</span></td>
-<td>{% for domain in plugin.domains %}<code class="endpoint">{{ domain }}{{ plugin.prefix or '/' }}</code>{% else %}<span class="muted-text">独立后台任务</span>{% endfor %}</td>
+<td>{% for domain in plugin.domains %}{% set path = (plugin.prefix + '/') if plugin.prefix else '/' %}{% if plugin.state == 'running' %}<a class="text-link" href="//{{ domain }}{{ path }}" target="_blank" rel="noopener"><code class="endpoint">{{ domain }}{{ path }}</code></a>{% else %}<code class="endpoint">{{ domain }}{{ path }}</code>{% endif %}{% else %}<span class="muted-text">独立后台任务</span>{% endfor %}</td>
 <td>{% if plugin.error %}<span class="error-detail">{{ plugin.error }}</span>{% elif plugin.state == 'running' %}<a class="text-link" href="{{ url_for('logs', plugin=plugin.id) }}">查看日志{{ icon('arrow') }}</a>{% else %}<span class="muted-text">—</span>{% endif %}</td></tr>{% endfor %}
 </tbody></table></div><div class="panel-footnote">运行中表示插件已完成启动；独立业务线程的健康状态由插件自行报告。</div></section>
 <section class="panel"><div class="panel-heading"><div><h2>后台任务</h2><p>调度计划与最近一次执行结果</p></div><span class="muted-text">{{ icon('clock') }}统一调度</span></div>

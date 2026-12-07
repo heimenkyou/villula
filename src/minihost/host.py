@@ -136,7 +136,7 @@ class Host:
         self._used = True
         create_namespace(self._namespace, self.config.root)
         applications = {}
-        managed = any(spec.id == "control" for spec in self.config.plugins)
+        has_critical = any(spec.critical for spec in self.config.plugins)
         try:
             self.scheduler.start(paused=True)
             for spec in self.config.plugins:
@@ -156,7 +156,7 @@ class Host:
                     if spec.domains and not callable(loaded.app):
                         raise ValueError(f"插件 {spec.id} 绑定了域名但未提供 WSGI 应用")
                 except Exception as exc:
-                    if not managed or spec.id == "control":
+                    if not has_critical or spec.critical:
                         raise
                     self._plugin_failed(loaded, exc)
             for loaded in self.plugins:
@@ -172,7 +172,7 @@ class Host:
                             loaded.spec.prefix, AccessLog(loaded.app, loaded.context.id)
                         ))
                 except Exception as exc:
-                    if not managed or loaded.context.id == "control":
+                    if not has_critical or loaded.spec.critical:
                         raise
                     self._plugin_failed(loaded, exc)
             applications = {domain: PathRouter(mounts) for domain, mounts in applications.items()}

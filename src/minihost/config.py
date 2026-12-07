@@ -36,6 +36,8 @@ class PluginSpec:
     requirements: Path | None
     settings: dict
     prefix: str = ""
+    exclusive_domain: bool = False
+    critical: bool = False
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,6 @@ def load_config(path: Path, *, content: str | None = None) -> Config:
     server = raw.get("server", {})
     specs = []
     ids: set[str] = set()
-    mounts: set[tuple[str, str]] = set()
     for item in raw.get("plugins", []):
         if not isinstance(item.get("path"), str) or not item["path"]:
             raise ValueError("插件路径必须为非空字符串")
@@ -88,10 +89,12 @@ def load_config(path: Path, *, content: str | None = None) -> Config:
         if not re.fullmatch(r"[a-z][a-z0-9_]*", plugin_id) or plugin_id in ids:
             raise ValueError(f"插件标识无效或重复：{plugin_id}")
         ids.add(plugin_id)
-        for name in names:
-            if (name, prefix) in mounts:
-                raise ValueError(f"域名重复：{name}")
-            mounts.add((name, prefix))
+        exclusive_domain = manifest.get("exclusive_domain", False)
+        critical = manifest.get("critical", False)
+        if type(exclusive_domain) is not bool or type(critical) is not bool:
+            raise ValueError(
+                f"插件 {plugin_id} 的 exclusive_domain 与 critical 必须为布尔值"
+            )
         app = manifest.get("app")
         factory = manifest.get("factory")
         if not app and not factory:
@@ -101,13 +104,32 @@ def load_config(path: Path, *, content: str | None = None) -> Config:
         req_path = (plugin_root / requirements).resolve() if requirements else None
         if req_path is not None and not req_path.is_file():
             raise ValueError(f"依赖文件不存在：{req_path}")
-        specs.append(PluginSpec(plugin_id, plugin_root, names, app, factory, req_path, settings, prefix))
+        specs.append(
+            PluginSpec(
+                plugin_id, plugin_root, names, app, factory, req_path, settings,
+                prefix, exclusive_domain, critical,
+            )
+        )
 
-    control = next((spec for spec in specs if spec.id == "control"), None)
-    if control and (control.prefix or any(
-        set(control.domains) & set(spec.domains) for spec in specs if spec.id != "control"
-    )):
-        raise ValueError("管理插件必须独占域名根路径")
+    # 声明独占域名的插件必须使用根路径，同域名的其他插件必须挂到非空前缀下
+    for owner in (spec for spec in specs if spec.exclusive_domain):
+        if owner.prefix:
+            raise ValueError(f"插件 {owner.id} 声明独占域名时必须使用根路径")
+        for other in specs:
+            if other is owner or not (set(owner.domains) & set(other.domains)):
+                continue
+            if not other.prefix:
+                raise ValueError(
+                    f"插件 {other.id} 与插件 {owner.id} 共用域名时必须设置 prefix"
+                )
+
+    mounts: set[tuple[str, str]] = set()
+    for spec in specs:
+        for name in spec.domains:
+            key = (name, spec.prefix)
+            if key in mounts:
+                raise ValueError(f"域名重复：{name}")
+            mounts.add(key)
 
     port = server.get("port", 8000)
     http_threads = server.get("http_threads", 4)
