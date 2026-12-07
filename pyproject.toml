@@ -7,6 +7,7 @@ name = "minihost"
 version = "0.2.2"
 description = "面向轻量 Python 服务的单进程插件宿主"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
     "APScheduler>=3.11,<4",
